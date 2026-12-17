@@ -11,8 +11,18 @@ jobs:
     update-db:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v3
-            - uses: actions/setup-node@v3
+            - name: Harden runner
+              uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+              with:
+                egress-policy: audit
+                secure-registry: |
+                  ecosystem-defaults:
+                    mode: enforce
+                    cooldown:
+                      days: 7
+
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+            - uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
             - run: npm install
             - run: npm run update-db
             - run: |
